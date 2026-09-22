@@ -1,0 +1,48 @@
+flowchart LR
+    subgraph Arduino["Arduino Board"]
+        D8["Digital Pin 8 (IN1)"]
+        D9["Digital Pin 9 (IN2)"]
+        D10["Digital Pin 10 (IN3)"]
+        D11["Digital Pin 11 (IN4)"]
+        A2["Analog Pin A2 (Switch Input)"]
+        VCC["5V Power"]
+        GND["Ground (GND)"]
+    end
+
+    subgraph ButtonCircuit["Push Button & Pull-Down"]
+        BTN["Push Button Switch"]
+        R10K["10kΩ Pull-Down Resistor"]
+    end
+
+    subgraph Driver["ULN2003 Driver Board"]
+        IN1["IN1"]
+        IN2["IN2"]
+        IN3["IN3"]
+        IN4["IN4"]
+        PWR_POS["+ (5V-12V)"]
+        PWR_NEG["- (GND)"]
+        JST["5-Pin Motor Header"]
+    end
+
+    subgraph Motor["28BYJ-48 Stepper Motor"]
+        STEPPER["28BYJ-48 (5V Stepper)"]
+    end
+
+    %% Arduino to ULN2003 Driver Inputs
+    D8 -->|Control Signal 1| IN1
+    D9 -->|Control Signal 2| IN2
+    D10 -->|Control Signal 3| IN3
+    D11 -->|Control Signal 4| IN4
+
+    %% Power Connections
+    VCC -->|5V Rail| PWR_POS
+    VCC -->|5V Rail| BTN
+    PWR_NEG -->|Return Path| GND
+
+    %% Button Circuit Connections
+    BTN -->|Junction Node| A2
+    BTN -->|Junction Node| R10K
+    R10K -->|Return Path| GND
+
+    %% Driver to Stepper Motor
+    JST -->|5-Wire Connector | STEPPER
