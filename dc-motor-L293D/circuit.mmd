@@ -1,0 +1,44 @@
+graph LR
+    subgraph Arduino_Uno ["Arduino Uno"]
+        D9["Pin 9 (PWM)"]
+        D8["Pin 8 (Digital)"]
+        D7["Pin 7 (Digital)"]
+        V5["5V Pin"]
+        GND1["GND Pin"]
+    end
+
+    subgraph L293D_IC ["L293D IC Driver"]
+        EN1["Pin 1 (1,2EN)"]
+        IN1["Pin 2 (1A / IN1)"]
+        OUT1["Pin 3 (1Y / OUT1)"]
+        GND_IC["Pins 4, 5, 12, 13 (GND)"]
+        OUT2["Pin 6 (2Y / OUT2)"]
+        IN2["Pin 7 (2A / IN2)"]
+        VCC2["Pin 8 (VCC2 - Motor V+)"]
+        VCC1["Pin 16 (VCC1 - Logic 5V)"]
+    end
+
+    subgraph External_Power ["External Power Supply"]
+        EXT_POS["External Power (+) [6-12V]"]
+        EXT_GND["External Power (-) GND"]
+    end
+
+    subgraph Motor ["DC Motor"]
+        M1["Terminal 1"]
+        M2["Terminal 2"]
+    end
+
+    %% Signal Connections
+    D9 -->|PWM Speed Signal| EN1
+    D8 -->|Direction Control| IN1
+    D7 -->|Direction Control| IN2
+
+    %% Power Connections
+    V5 -->|Logic Power| VCC1
+    EXT_POS -->|Motor Power| VCC2
+    GND1 --- GND_IC
+    EXT_GND --- GND_IC
+
+    %% Motor Connections
+    OUT1 --> M1
+    OUT2 --> M2
