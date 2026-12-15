@@ -55,8 +55,10 @@ Most experiments in this repository use standard starter kit components:
 | [**volt-read**](./volt-read/) | Reading analog input voltage and reporting it to the Serial Monitor. | ADC conversion, `analogRead()`, Serial communication (`Serial.print`). |
 | [**pushButton-ledDim-buzzer**](./pushButton-ledDim-buzzer/) | Push button control for LED brightness and buzzer trigger. | Digital input sensing, `digitalRead()`, PWM duty cycle modulation (`analogWrite`), Serial logging. |
 | [**moving-servo-with-photoresistor**](./moving-servo-with-photoresistor/) | Moving Servo Motor controlled by Light intensity. | Servo motor control, LDR sensing, `analogRead()`, PWM duty cycle modulation (`analogWrite`), Serial logging. |
+| [**moving-servo-with-joystick**](./moving-servo-with-joystick/) | Moving Servo Motor controlled by Joystick input. | Servo motor control, Joystick sensing, `analogRead()`, PWM duty cycle modulation (`analogWrite`), Serial logging. |
 | [**stepper-bidirectional-with-button**](./stepper-bidirectional-with-button/) | Bidirectional stepper motor control (CW/CCW) using a push button switch and ULN2003 driver. | Stepper motor control, `Stepper.h`, digital input sensing (`digitalRead`), state toggling, Serial diagnostics. |
 | [**dc-motor-L293D**](./dc-motor-L293D/) | DC motor control using L293D IC and Arduino Uno. | H-Bridge logic, PWM Speed Control, Direction Control, IC pinouts, circuit diagram, and explanation. |
+| [**joystick-car-movement-dc-motor-and-servo**](./joystick-car-movement-dc-motor-and-servo/) | Toy car movement with 2-axis joystick: servo steering (left/right) and bidirectional DC motor speed control via L293D (up/down). | Dual-axis analog sensing (`analogRead`), Servo steering (`Servo.h`), L293D H-Bridge logic, PWM speed control (`analogWrite`), deadzone filtering, Serial logging. |
 
 ---
 

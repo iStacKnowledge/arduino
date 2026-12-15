@@ -1,0 +1,71 @@
+flowchart LR
+    subgraph Arduino_Uno["Arduino Uno"]
+        A0["Analog Pin A0 (VRx)"]
+        A1["Analog Pin A1 (VRy)"]
+        D10["Pin 10 (PWM - Servo)"]
+        D9["Pin 9 (PWM - ENA)"]
+        D8["Pin 8 (Digital - IN1)"]
+        D7["Pin 7 (Digital - IN2)"]
+        V5["5V Pin"]
+        GND["GND Pin"]
+    end
+
+    subgraph Joystick["2-Axis Joystick Module"]
+        J_VCC["VCC (+5V)"]
+        VRX["VRx (X-Axis / Steering)"]
+        VRY["VRy (Y-Axis / Drive)"]
+        J_GND["GND"]
+    end
+
+    subgraph SteeringServo["Steering Servo Motor"]
+        SERVO_VCC["VCC (+5V)"]
+        SERVO_SIG["Signal (Orange/Yellow)"]
+        SERVO_GND["GND"]
+    end
+
+    subgraph L293D_IC["L293D IC Driver"]
+        EN1["Pin 1 (1,2EN / ENA)"]
+        IN1["Pin 2 (1A / IN1)"]
+        OUT1["Pin 3 (1Y / OUT1)"]
+        GND_IC["Pins 4, 5, 12, 13 (GND)"]
+        OUT2["Pin 6 (2Y / OUT2)"]
+        IN2["Pin 7 (2A / IN2)"]
+        VCC2["Pin 8 (VCC2 - Motor V+)"]
+        VCC1["Pin 16 (VCC1 - Logic 5V)"]
+    end
+
+    subgraph External_Power["External Power Supply"]
+        EXT_POS["External Power (+) [6-12V]"]
+        EXT_GND["External Power (-) GND"]
+    end
+
+    subgraph Motor["DC Drive Motor"]
+        M1["Terminal 1"]
+        M2["Terminal 2"]
+    end
+
+    %% Joystick Connections
+    V5 -->|5V Logic Power| J_VCC
+    VRX -->|X-Axis Analog| A0
+    VRY -->|Y-Axis Analog| A1
+    J_GND -->|Return Path| GND
+
+    %% Steering Servo Connections
+    V5 -->|5V Power| SERVO_VCC
+    D10 -->|PWM Steering Signal| SERVO_SIG
+    SERVO_GND -->|Return Path| GND
+
+    %% L293D Signal Connections
+    D9 -->|PWM Speed Signal| EN1
+    D8 -->|Direction Control 1| IN1
+    D7 -->|Direction Control 2| IN2
+
+    %% L293D Power Connections
+    V5 -->|Logic Power| VCC1
+    EXT_POS -->|Motor Power| VCC2
+    GND --- GND_IC
+    EXT_GND --- GND_IC
+
+    %% DC Motor Connections
+    OUT1 --> M1
+    OUT2 --> M2
